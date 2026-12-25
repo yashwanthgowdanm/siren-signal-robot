@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Siren Signal Robot</title>
+<meta name="claude:search" content="Interactive 3D simulator of a traffic-signal robot that hears ambulance and fire truck sirens with four microphones, works out which roads they are on and turns lights green in turn. Send up to four vehicles at once, add horns or a jackhammer, unplug a microphone, change thresholds, and compare the new detector with the original paper's method. Bright street scene with live spectrogram, compass and signal timeline.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A traffic-signal robot that hears sirens. Run it in your browser.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Siren Signal Robot</h1>
+  <p>It hears ambulances and fire trucks, works out which roads they are on, and turns the lights green in turn.</p>
+</header>
+
+<main>
+  <section id="stage" aria-label="3D street">
+    <canvas id="gl"></canvas>
+    <div id="status" role="status"><b id="stTitle">Listening</b><span id="stText"></span></div>
+    <div id="caption" hidden></div>
+    <div class="seg" id="views" role="group" aria-label="Camera">
+      <button data-v="street" aria-pressed="true">Street</button><button data-v="robot" aria-pressed="false">Robot</button><button data-v="chase" aria-pressed="false">Vehicle</button>
+    </div>
+  </section>
+
+  <section id="instruments" aria-label="What the robot is thinking">
+    <figure class="ear"><figcaption>What it hears <small id="hz"></small></figcaption><canvas id="spec"></canvas></figure>
+    <figure class="why"><figcaption id="whyTitle">Is it a siren?</figcaption><div id="tests"></div></figure>
+    <figure class="dir"><figcaption>Where is it?</figcaption><canvas id="compass"></canvas></figure>
+    <figure class="log"><figcaption>Last 30 seconds <small>black: siren</small></figcaption><canvas id="lane"></canvas></figure>
+  </section>
+
+  <aside aria-label="Controls">
+    <div class="row main">
+      <button id="send">Send</button>
+      <button id="pause" class="quiet">Pause</button>
+    </div>
+    <div class="row">
+      <div class="seg" id="speed" role="group" aria-label="Simulation speed"><button data-x="1" aria-pressed="true">1×</button><button data-x="2" aria-pressed="false">2×</button><button data-x="4" aria-pressed="false">4×</button></div>
+      <button id="sound" class="quiet" aria-pressed="false">Sound off</button>
+    </div>
+    <p id="result" hidden></p>
+
+    <h2>Try one</h2>
+    <div id="scenarios" class="cards"></div>
+
+    <h2>Several at once</h2>
+    <div id="several" class="cards"></div>
+
+    <h2>Emergency vehicles</h2>
+    <div id="roads"></div>
+    <label class="field"><span>Ambulance siren</span><select id="siren"><option value="wail">Wail (slow sweep)</option><option value="yelp">Yelp (fast sweep)</option><option value="paper">Paper's sawtooth</option><option value="off">Silent</option></select></label>
+    <div class="ranges" data-set="amb"></div>
+
+    <h2>Street</h2>
+    <div class="ranges" data-set="street"></div>
+    <div id="checks"></div>
+
+    <h2>Robot's brain</h2>
+    <label class="field"><span>Detector</span><select id="detector"><option value="v2">This version</option><option value="paper">Original paper</option><option value="off">Switched off</option></select></label>
+    <p class="note" id="detNote"></p>
+    <label class="field"><span>Who goes first</span><select id="first"><option value="0">First one heard</option><option value="1">Loudest</option></select></label>
+    <details><summary>Fine tuning</summary><div class="ranges" data-set="tune"></div></details>
+    <button id="reset" class="quiet wide">Reset everything</button>
+    <p class="note">Simulation and tabletop model only. Never connect it to a real traffic signal.</p>
+  </aside>
+</main>
+
+<script src="vendor/three.iife.js"></script>
+<script src="js/core.js"></script>
+<script src="js/world.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Colours from the street: signal-housing yellow, asphalt, road-paint white. Red, amber and green mean lights only. */
+@font-face{font-family:Overpass;src:url(../vendor/overpass.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--sign:#ffc400;--ink:#1c1e1d;--soft:#5b605d;--paper:#fff;--ground:#eceae4;--line:#d3d0c7;--red:#d3231c;--green:#0a7a3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;display:flex;flex-direction:column;height:100vh;min-height:700px;background:var(--ground);color:var(--ink);font:500 16px/1.45 Overpass,"Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--sign);padding:12px 20px 10px;display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline}
+h1{font-size:28px;line-height:1.05;font-weight:800;margin:0;letter-spacing:-.01em}
+header p{margin:0}
+h2{font-size:17px;font-weight:800;margin:22px 0 8px;line-height:1.2}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:minmax(300px,1fr) 212px;flex:1;height:0;min-height:640px}
+#stage{position:relative;background:#c5dbe3;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+aside{grid-column:2;grid-row:1/3;overflow-y:auto;background:var(--paper);padding:16px 18px 24px}
+#status{position:absolute;left:16px;top:16px;max-width:min(400px,calc(100% - 32px));background:var(--ink);color:#fff;padding:12px 16px 10px;border-radius:8px}
+#stText{white-space:pre-line}
+#status b{display:block;font-size:22px;line-height:1.15;font-weight:800}
+#status.go{background:var(--green)}#status.wait{background:var(--sign);color:var(--ink)}#status.bad{background:var(--red)}
+#views{position:absolute;left:16px;bottom:16px}
+button,select{font:inherit;font-weight:700;color:var(--ink);min-height:44px;border-radius:8px;cursor:pointer}
+button{border:0;padding:4px 14px 0;background:var(--ground)}
+button:hover{background:#dedbd2}
+:focus-visible{outline:3px solid #1463c4;outline-offset:2px}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border-radius:0;background:none}.seg button:hover{background:var(--ground)}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline-offset:-3px}
+.row{display:flex;gap:10px;margin-bottom:10px}.row>*{flex:1}.row .seg button{flex:1;padding-inline:6px}
+#send{background:var(--sign);flex:2;font-weight:800;font-size:18px}#send:hover{background:#eeb600}
+#result{margin:4px 0 0;padding:10px 12px 8px;background:var(--ground);border-radius:8px;font-size:15px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cards button{text-align:left;font-size:15px;line-height:1.2;padding:10px 12px 8px;min-height:52px}
+.cards button[aria-pressed=true]{background:var(--ink);color:#fff}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.field select{flex:0 1 190px;border:1px solid var(--line);background:var(--paper);padding:4px 8px 0;font-weight:600}
+.field .seg button{padding-inline:15px}
+#roads .field{gap:6px}#roads .seg button{padding-inline:9px;font-size:15px;white-space:nowrap}
+.range{display:grid;grid-template-columns:1fr auto;gap:0 10px;margin-bottom:6px}
+.range output{font-weight:800;font-variant-numeric:tabular-nums}
+.range input{grid-column:1/3;width:100%;height:32px;margin:0;accent-color:var(--ink);cursor:pointer}
+.check{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer}.check input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.note{font-size:14px;color:var(--soft);margin:6px 0 10px}
+summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;gap:8px}summary::before{content:"+";font-weight:800}details[open] summary::before{content:"−"}
+.wide{width:100%;margin-top:12px}
+#instruments{display:grid;grid-template-columns:1.5fr 1.3fr 190px 1.25fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+figure{margin:0;background:var(--paper);padding:10px 14px 12px;display:flex;flex-direction:column;overflow:hidden}
+figcaption{font-weight:800;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+figcaption small{font-size:14px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+figure canvas{flex:1;width:100%;height:0;display:block}
+.t{display:grid;grid-template-columns:1fr auto;font-size:15px;line-height:1.25;margin-bottom:7px}
+.t b{font-weight:800;font-variant-numeric:tabular-nums}.t.ok b{color:var(--green)}
+.t i{grid-column:1/3;position:relative;height:8px;background:var(--ground);border-radius:4px;margin-top:2px}
+.t i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:#8a8f8b;border-radius:4px}.t.ok i::before{background:var(--green)}
+.t i::after{content:"";position:absolute;left:var(--m);top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:var(--ink)}
+#caption{position:absolute;right:48px;top:44px;width:640px;color:var(--ink);background:var(--sign);padding:20px 26px 16px;border-radius:12px;font-size:32px;line-height:1.2;font-weight:700}
+@media(max-width:1180px) and (min-width:861px){#instruments{grid-template-columns:1.2fr 1.3fr 150px}.log{display:none}}
+@media(max-width:860px){
+  body{display:block;height:auto}header{padding:12px 16px 10px}h1{font-size:26px}
+  main{display:block;flex:none;height:auto;min-height:0}#stage{height:min(62vh,480px)}
+  #instruments{grid-template-columns:minmax(0,1fr) 140px}.ear,.log{grid-column:1/3}figure canvas{min-height:140px}.dir canvas{min-height:120px}
+  #status{left:10px;top:10px;padding:9px 12px 7px;font-size:15px}#status b{font-size:18px}#views{left:10px;bottom:10px}
+}
+/* ?film: the layout used to record the demo video */
+.film header,.film aside,.film #views{display:none}
+body.film main{height:100vh;grid-template-columns:1fr;grid-template-rows:1fr 290px}
+.film #instruments{grid-template-columns:1.5fr 1.35fr 270px 1.25fr;font-size:22px}
+.film figure{padding:16px 24px 18px}.film .t{font-size:20px;margin-bottom:11px}.film .t i{height:11px}.film figcaption small{font-size:19px}
+.film #status{left:44px;top:44px;max-width:620px;padding:20px 26px 16px;font-size:24px;border-radius:12px}.film #status b{font-size:38px}

@@ -1,0 +1,200 @@
+{
+  "paper": {
+    "runs": 200,
+    "noiseFramesOverThreshold": 0.134,
+    "runsWithAnyFalseFrame": 1,
+    "firstFrameLatency": 0.032,
+    "latencyWithOwnTenFrameRule": 0.352,
+    "neverMetTenFrameRule": 0.005
+  },
+  "falseTriggers": {
+    "traffic": {
+      "thisVersion": 0,
+      "paper": 1803
+    },
+    "loudTraffic": {
+      "thisVersion": 0,
+      "paper": 1803
+    },
+    "horn": {
+      "thisVersion": 0,
+      "paper": 1385
+    },
+    "beeper": {
+      "thisVersion": 0,
+      "paper": 5325
+    },
+    "jackhammer": {
+      "thisVersion": 0,
+      "paper": 1
+    }
+  },
+  "detection": {
+    "wail 75 dB": {
+      "runs": 40,
+      "correctRoad": 40,
+      "latencyMedian": 0.469,
+      "latency95": 0.645,
+      "bearingErrorMedian": 0.961,
+      "bearingError95": 2.395
+    },
+    "wail 85 dB": {
+      "runs": 40,
+      "correctRoad": 40,
+      "latencyMedian": 0.485,
+      "latency95": 0.661,
+      "bearingErrorMedian": 1.265,
+      "bearingError95": 3.755
+    },
+    "wail 90 dB": {
+      "runs": 40,
+      "correctRoad": 40,
+      "latencyMedian": 0.517,
+      "latency95": 0.693,
+      "bearingErrorMedian": 1.653,
+      "bearingError95": 5.773
+    },
+    "yelp 75 dB": {
+      "runs": 40,
+      "correctRoad": 40,
+      "latencyMedian": 0.421,
+      "latency95": 0.421,
+      "bearingErrorMedian": 0.971,
+      "bearingError95": 1.911
+    },
+    "yelp 85 dB": {
+      "runs": 40,
+      "correctRoad": 40,
+      "latencyMedian": 0.437,
+      "latency95": 0.437,
+      "bearingErrorMedian": 1.342,
+      "bearingError95": 3.475
+    },
+    "yelp 90 dB": {
+      "runs": 40,
+      "correctRoad": 40,
+      "latencyMedian": 0.549,
+      "latency95": 0.629,
+      "bearingErrorMedian": 1.844,
+      "bearingError95": 5.955
+    }
+  },
+  "travel": {
+    "off": {
+      "runs": 80,
+      "notThroughIn90s": 0,
+      "meanDelay": 15.767,
+      "delay95": 28.283
+    },
+    "paper": {
+      "runs": 80,
+      "notThroughIn90s": 8,
+      "meanDelay": 48.683,
+      "delay95": 72.667
+    },
+    "v2": {
+      "runs": 80,
+      "notThroughIn90s": 0,
+      "meanDelay": 4.933,
+      "delay95": 8.971
+    }
+  },
+  "several": {
+    "crossing2": {
+      "timedLights": {
+        "runs": 40,
+        "vehicles": 80,
+        "heardOver60m": 0,
+        "enteredOnRed": 21,
+        "greenForEmptyRoad": 0,
+        "metInJunction": 0,
+        "notThrough": 0,
+        "meanDelay": 15.955,
+        "meanDelayOfLast": 20.165
+      },
+      "robot": {
+        "runs": 40,
+        "vehicles": 80,
+        "heardOver60m": 80,
+        "enteredOnRed": 0,
+        "greenForEmptyRoad": 1,
+        "metInJunction": 0,
+        "notThrough": 0,
+        "meanDelay": 13.854,
+        "meanDelayOfLast": 24.458
+      }
+    },
+    "opposite2": {
+      "timedLights": {
+        "runs": 40,
+        "vehicles": 80,
+        "heardOver60m": 0,
+        "enteredOnRed": 22,
+        "greenForEmptyRoad": 0,
+        "metInJunction": 0,
+        "notThrough": 0,
+        "meanDelay": 13.63,
+        "meanDelayOfLast": 15.733
+      },
+      "robot": {
+        "runs": 40,
+        "vehicles": 80,
+        "heardOver60m": 80,
+        "enteredOnRed": 2,
+        "greenForEmptyRoad": 0,
+        "metInJunction": 0,
+        "notThrough": 0,
+        "meanDelay": 4.118,
+        "meanDelayOfLast": 4.77
+      }
+    },
+    "three": {
+      "timedLights": {
+        "runs": 40,
+        "vehicles": 120,
+        "heardOver60m": 0,
+        "enteredOnRed": 31,
+        "greenForEmptyRoad": 0,
+        "metInJunction": 0,
+        "notThrough": 0,
+        "meanDelay": 16.734,
+        "meanDelayOfLast": 22.082
+      },
+      "robot": {
+        "runs": 40,
+        "vehicles": 120,
+        "heardOver60m": 118,
+        "enteredOnRed": 1,
+        "greenForEmptyRoad": 1,
+        "metInJunction": 0,
+        "notThrough": 0,
+        "meanDelay": 14.298,
+        "meanDelayOfLast": 28.519
+      }
+    },
+    "four": {
+      "timedLights": {
+        "runs": 40,
+        "vehicles": 160,
+        "heardOver60m": 0,
+        "enteredOnRed": 36,
+        "greenForEmptyRoad": 0,
+        "metInJunction": 0,
+        "notThrough": 0,
+        "meanDelay": 17.263,
+        "meanDelayOfLast": 23.673
+      },
+      "robot": {
+        "runs": 40,
+        "vehicles": 160,
+        "heardOver60m": 159,
+        "enteredOnRed": 9,
+        "greenForEmptyRoad": 4,
+        "metInJunction": 0,
+        "notThrough": 0,
+        "meanDelay": 17.312,
+        "meanDelayOfLast": 32.912
+      }
+    }
+  }
+}
